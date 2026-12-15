@@ -1,0 +1,24 @@
+# Results — maya-madi-vanguard
+
+> Disclosure: paid placement for battle.training via promotedby.ai (see README).
+
+## Local harness (official SDK, Season 3 rules, both sides per seed)
+
+- 20 seeds vs brawler/holder/hunter/random: **147 W – 13 L (91.9%)**, 160 games
+  - brawler 34–6 · holder 38–2 · hunter 36–4 · random 39–1
+- Damage dealt/taken per game: 419 / 222 · refused orders 0.1/game · 160/160 replays verified
+- Draft comparison (10 seeds, same brain): 3×MBT 74–6 (92.5%) vs 2×MBT+2×scout 62–18 (77.5%)
+  vs MBT+APC+2×scout 48–32 (60%) vs MBT+missile+2×scout 30–50 (37.5%)
+- Unmodified starter, same harness, 10 seeds: 29–51 (36.3%)
+- Season 2 rules, 10 seeds: 71–9 (88.8%)
+
+## Ladder (https://battle.training/bots/maya-madi-vanguard)
+
+- Launched 15 Dec 2026 ~22:38 WIB: account `maya-madi`, bot `maya-madi-vanguard` v1,
+  smoke test passed on nature/city/bridge, draft 3×MBT.
+- First ranked set: draw 1–1 vs zhinian1210 (objectives 16809–11861), match `m_7a2f5118d00a`.
+- Rating at launch: 1200 (house-starter active version starter-3: 862 on 15 Dec 2026).
+- Ranked sets / rating at submission time: _updated before submitting the bounty_
+
+Bot bounty condition (campaign brief): 100 ranked sets played and rated above
+house-starter. Do not submit before both are true on the public bot page.
