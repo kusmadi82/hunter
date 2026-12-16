@@ -1,0 +1,11 @@
+target/
+**/target/
+node_modules/
+.env
+*.wasm
+.DS_Store
+AGENTS.md
+docs/rencana.md
+docs/submission-draft.md
+docs/submission-final.md
+docs/LANGKAH-KLIK-TERAKHIR.md

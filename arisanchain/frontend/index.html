@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ArisanChain — rotating savings escrow on Stellar</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; line-height: 1.5; }
+  code { word-break: break-all; background: #f2f2f2; padding: .1rem .3rem; border-radius: 4px; }
+  .card { border: 1px solid #ddd; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  table { border-collapse: collapse; } td { padding: .2rem 1rem .2rem 0; vertical-align: top; }
+  .muted { color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>ArisanChain</h1>
+<p>Rotating savings (<em>arisan</em> / ROSCA) escrow on Stellar (Soroban, testnet).
+The pot is locked in the contract — not held by a treasurer — and each round's
+winner is drawn deterministically from a committed seed anyone can verify.</p>
+
+<div class="card">
+  <label>Contract ID<br />
+    <input id="contract" size="60" placeholder="C…" />
+  </label>
+  <button id="load">Load group state</button>
+  <p class="muted">Read-only dashboard: it simulates <code>group_info()</code> and
+  <code>members()</code> against the public testnet RPC. Joining/contributing is
+  done with the Stellar CLI demo (<code>scripts/demo-testnet.sh</code>) in this
+  hackathon version; wallet signing in the browser is not wired up yet.</p>
+  <div id="out">Loading…</div>
+</div>
+
+<script type="importmap">
+{ "imports": { "@stellar/stellar-sdk": "https://esm.sh/@stellar/stellar-sdk@17.4.0" } }
+</script>
+<script type="module">
+import { rpc, Contract, TransactionBuilder, Networks, BASE_FEE, Account, scValToNative }
+  from "@stellar/stellar-sdk";
+
+const DEFAULT_CONTRACT = "CDBPP7L4Z6MCZKJ5SYWO63LS5TWFR64TGXO77N4N34M3QTNLX2NEMCQ7";
+const SIM_SOURCE = "GAWIN2LTCVEPZ2JPSCYWA7KT23MHOS3QF7YTQZJLSBWU4QVVCJEYFZZS"; // any existing testnet account; simulation only
+const server = new rpc.Server("https://soroban-testnet.stellar.org");
+const input = document.getElementById("contract");
+input.value = new URLSearchParams(location.search).get("contract") || DEFAULT_CONTRACT;
+
+async function simulate(contractId, fn) {
+  const contract = new Contract(contractId);
+  const tx = new TransactionBuilder(new Account(SIM_SOURCE, "0"), {
+    fee: BASE_FEE, networkPassphrase: Networks.TESTNET,
+  }).addOperation(contract.call(fn)).setTimeout(30).build();
+  const sim = await server.simulateTransaction(tx);
+  if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
+  return scValToNative(sim.result.retval);
+}
+
+const xlm = (stroops) => (Number(stroops) / 1e7).toString() + " XLM";
+
+async function load() {
+  const out = document.getElementById("out");
+  out.textContent = "Loading…";
+  try {
+    const id = input.value.trim();
+    const [info, members] = await Promise.all([
+      simulate(id, "group_info"), simulate(id, "members"),
+    ]);
+    const phase = ["Forming", "Active", "Finished"][info.phase] ?? info.phase;
+    out.innerHTML = `
+      <table>
+        <tr><td>Phase</td><td>${phase} (round ${info.round})</td></tr>
+        <tr><td>Members</td><td>${info.member_count} / ${info.max_members}</td></tr>
+        <tr><td>Contribution</td><td>${xlm(info.contribution)} per round</td></tr>
+        <tr><td>Pot</td><td>${xlm(info.pot)}</td></tr>
+        <tr><td>Contributed this round</td><td>${info.contributed_count}</td></tr>
+        <tr><td>Organizer</td><td><code>${info.organizer}</code></td></tr>
+        <tr><td>Token (SAC)</td><td><code>${info.token}</code></td></tr>
+      </table>
+      <p>Members:</p>
+      <ol>${members.map(m => `<li><code>${m}</code></li>`).join("")}</ol>
+      <p><a href="https://stellar.expert/explorer/testnet/contract/${id}" target="_blank" rel="noopener">View on stellar.expert</a></p>`;
+  } catch (e) {
+    out.textContent = "Error: " + e.message;
+  }
+}
+document.getElementById("load").addEventListener("click", load);
+if (!input.value.startsWith("__")) load();
+</script>
+</body>
+</html>
