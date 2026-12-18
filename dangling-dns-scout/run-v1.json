@@ -1,0 +1,29 @@
+{
+  "mode": "v1",
+  "conversation_id": "scout-e00e6cdcb336",
+  "hosts": [
+    "pages.klarna.com",
+    "www.google.com",
+    "en.wikipedia.org"
+  ],
+  "findings": [
+    "{\"cname\": {\"host\": \"pages.klarna.com\", \"cname\": \"klarnabank.mktoweb.com\", \"dns_status\": 0, \"raw\": {\"Status\": 0, \"TC\": false, \"RD\": true, \"RA\": true, \"AD\": false, \"CD\": false, \"Question\": [{\"name\": \"pages.klarna.com.\", \"type\": 5}], \"Answer\": [{\"name\": \"pages.klarna.com.\", \"type\": 5, \"TTL\": 3600, \"data\": \"klarnabank.mktoweb.com.\"}], \"Comment\": \"Response from 204.74.66.7.\"}}, \"target\": {\"host\": \"klarnabank.mktoweb.com\", \"resolves\": false, \"addresses\": [], \"dns_status\": 3, \"raw\": {\"Status\": 3, \"TC\": false, \"RD\": true, \"RA\": true, \"AD\": false, \"CD\": false, \"Question\": [{\"name\": \"klarnabank.mktoweb.com.\", \"type\": 1}], \"Authority\": [{\"name\": \"mktoweb.com.\", \"type\": 6, \"TTL\": 300, \"data\": \"ns1.marketo.com. ops.localhost. 2026121604 300 300 604800 900\"}], \"Comment\": \"Response from 208.77.136.240.\"}}}",
+    "{\"cname\": {\"host\": \"www.google.com\", \"cname\": null, \"dns_status\": 0, \"raw\": {\"Status\": 0, \"TC\": false, \"RD\": true, \"RA\": true, \"AD\": false, \"CD\": false, \"Question\": [{\"name\": \"www.google.com.\", \"type\": 5}], \"Authority\": [{\"name\": \"google.com.\", \"type\": 6, \"TTL\": 60, \"data\": \"ns1.google.com. dns-admin.google.com. 1046140839 900 900 1800 60\"}], \"Comment\": \"Response from 216.239.34.10.\"}}, \"target\": null}",
+    "{\"cname\": {\"host\": \"en.wikipedia.org\", \"cname\": \"dyna.wikimedia.org\", \"dns_status\": 0, \"raw\": {\"Status\": 0, \"TC\": false, \"RD\": true, \"RA\": true, \"AD\": false, \"CD\": false, \"Question\": [{\"name\": \"en.wikipedia.org.\", \"type\": 5}], \"Answer\": [{\"name\": \"en.wikipedia.org.\", \"type\": 5, \"TTL\": 21228, \"data\": \"dyna.wikimedia.org.\"}]}}, \"target\": {\"host\": \"dyna.wikimedia.org\", \"resolves\": true, \"addresses\": [\"208.80.153.224\"], \"dns_status\": 0, \"raw\": {\"Status\": 0, \"TC\": false, \"RD\": true, \"RA\": true, \"AD\": false, \"CD\": false, \"Question\": [{\"name\": \"dyna.wikimedia.org.\", \"type\": 1}], \"Answer\": [{\"name\": \"dyna.wikimedia.org.\", \"type\": 1, \"TTL\": 180, \"data\": \"208.80.153.224\"}], \"Comment\": \"Response from 2620:0:860:53::1.\"}}}"
+  ],
+  "summary": "[offline planner] no dangling candidates found.",
+  "usage": {
+    "input_tokens": 538,
+    "output_tokens": 11,
+    "estimated": true
+  },
+  "real_model_call": false,
+  "stats": {
+    "tool_calls": 9,
+    "cache_hits": 0,
+    "tool_seconds": 17.684600114822388,
+    "model_seconds": 3.075599670410156e-05,
+    "payload_chars": 1927
+  },
+  "traces_sent_to_sentry": false
+}

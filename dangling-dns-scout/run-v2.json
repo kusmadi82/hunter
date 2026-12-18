@@ -1,0 +1,29 @@
+{
+  "mode": "v2",
+  "conversation_id": "scout-b0bfc9d64124",
+  "hosts": [
+    "pages.klarna.com",
+    "www.google.com",
+    "en.wikipedia.org"
+  ],
+  "findings": [
+    "pages.klarna.com: dangling-candidate \u2014 CNAME target klarnabank.mktoweb.com does not resolve (DNS status 3)",
+    "www.google.com: no-cname \u2014 host has no CNAME record",
+    "en.wikipedia.org: healthy \u2014 CNAME target dyna.wikimedia.org resolves"
+  ],
+  "summary": "[offline planner] 1 dangling candidate(s) need manual verification: pages.klarna.com: dangling-candidate \u2014 CNAME target klarnabank.mktoweb.com does not resolve (DNS status 3)",
+  "usage": {
+    "input_tokens": 113,
+    "output_tokens": 43,
+    "estimated": true
+  },
+  "real_model_call": false,
+  "stats": {
+    "tool_calls": 5,
+    "cache_hits": 0,
+    "tool_seconds": 9.62062692642212,
+    "model_seconds": 3.170967102050781e-05,
+    "payload_chars": 225
+  },
+  "traces_sent_to_sentry": false
+}

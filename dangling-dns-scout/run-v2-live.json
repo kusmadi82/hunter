@@ -1,0 +1,29 @@
+{
+  "mode": "v2",
+  "conversation_id": "scout-dd67248f7d33",
+  "hosts": [
+    "pages.klarna.com",
+    "www.google.com",
+    "en.wikipedia.org"
+  ],
+  "findings": [
+    "pages.klarna.com: dangling-candidate \u2014 CNAME target klarnabank.mktoweb.com does not resolve (DNS status 3)",
+    "www.google.com: no-cname \u2014 host has no CNAME record",
+    "en.wikipedia.org: healthy \u2014 CNAME target dyna.wikimedia.org resolves"
+  ],
+  "summary": "DNS Security Scout Findings:\n\n*   **pages.klarna.com**: **Dangling-candidate** \u2014 CNAME target `klarnabank.mktoweb.com` does not resolve (DNS status 3). *Flagged for manual verification; takeover is not proven.*\n*   **www.google.com**: **No-cname** \u2014 Host has no CNAME record.\n*   **en.wikipedia.org**: **Healthy** \u2014 CNAME target `dyna.wikimedia.org` resolves correctly.",
+  "usage": {
+    "input_tokens": 125,
+    "output_tokens": 110,
+    "estimated": false
+  },
+  "real_model_call": true,
+  "stats": {
+    "tool_calls": 5,
+    "cache_hits": 0,
+    "tool_seconds": 10.4075288772583,
+    "model_seconds": 2.369141101837158,
+    "payload_chars": 225
+  },
+  "traces_sent_to_sentry": true
+}
