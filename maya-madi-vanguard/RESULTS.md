@@ -18,7 +18,13 @@
   smoke test passed on nature/city/bridge, draft 3×MBT.
 - First ranked set: draw 1–1 vs zhinian1210 (objectives 16809–11861), match `m_7a2f5118d00a`.
 - Rating at launch: 1200 (house-starter active version starter-3: 862 on 15 Dec 2026).
-- Ranked sets / rating at submission time: _updated before submitting the bounty_
+- Ranked sets / rating at submission time (checked 20 Dec 2026 03:23 WIB via
+  api.battle.training): **100 ranked sets**, rating **1238**, rank 385/500,
+  record 26W–30L–44D, score 1168. house-starter active rating (starter-3): **847**.
+- Example replay links:
+  - https://battle.training/watch?match=m_2649c09e0bba
+  - https://battle.training/watch?match=m_f30cb85fc03c
+  - https://battle.training/watch?match=m_eb49b0c69a1a
 
 Bot bounty condition (campaign brief): 100 ranked sets played and rated above
 house-starter. Do not submit before both are true on the public bot page.
